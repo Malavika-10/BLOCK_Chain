@@ -1,0 +1,37 @@
+﻿@model IEnumerable<BlockchainDrug.Models.DrugBatch>
+
+@{
+    ViewData["Title"] = "Receive Batches";
+}
+
+<h2>Receive Batches</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Batch Code</th>
+            <th>Drug</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BatchCode</td>
+                <td>@item.Drug.DrugName</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-controller="Pharmacy"
+                       asp-action="Receive"
+                       asp-route-batchId="@item.BatchId"
+                       class="btn btn-success">
+                        Receive
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

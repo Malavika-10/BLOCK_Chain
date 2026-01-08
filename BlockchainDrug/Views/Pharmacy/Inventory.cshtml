@@ -1,0 +1,44 @@
+﻿@model IEnumerable<BlockchainDrug.Models.PharmacyInventory>
+
+@{
+    ViewData["Title"] = "Pharmacy Inventory";
+}
+
+<h2>Pharmacy Inventory</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Batch Code</th>
+            <th>Drug</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DrugBatch.BatchCode</td>
+                <td>@item.DrugBatch.Drug.DrugName</td>
+                <td>@item.Quantity</td>
+                <td>@item.Status</td>
+                <td>
+                    @if (item.Status == BlockchainDrug.Models.InventoryStatus.InStock)
+                    {
+                        <a asp-action="Sell"
+                           asp-route-id="@item.InventoryId"
+                           class="btn btn-success">
+                            Sell
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sold</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

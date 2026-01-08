@@ -1,0 +1,36 @@
+﻿@model BlockchainDrug.Models.Distribution
+
+@{
+    ViewData["Title"] = "Dispatch Batch";
+}
+
+<h2>Dispatch Batch to Pharmacy</h2>
+
+<form asp-action="Dispatch" method="post">
+    <input type="hidden" asp-for="DistributionId" />
+
+    <div class="form-group">
+        <label>Batch Code</label>
+        <input class="form-control" value="@Model.DrugBatch.BatchCode" readonly />
+    </div>
+
+    <div class="form-group">
+        <label>Drug Name</label>
+        <input class="form-control" value="@Model.DrugBatch.Drug.DrugName" readonly />
+    </div>
+
+    <div class="form-group">
+        <label>Select Pharmacy</label>
+        <select name="pharmacyId"
+                class="form-control"
+                asp-items="ViewBag.Pharmacies"
+                required>
+            <option value="">-- Select Pharmacy --</option>
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Dispatch</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,41 @@
+﻿@model BlockchainDrug.Models.PharmacyInventory
+
+@{
+    ViewData["Title"] = "Sell Drug";
+}
+
+<h2>Sell Drug</h2>
+
+<form asp-action="Sell" method="post">
+    <input type="hidden" asp-for="InventoryId" />
+
+    <div class="form-group">
+        <label>Batch Code</label>
+        <input class="form-control" value="@Model.DrugBatch.BatchCode" readonly />
+    </div>
+
+    <div class="form-group">
+        <label>Drug Name</label>
+        <input class="form-control" value="@Model.DrugBatch.Drug.DrugName" readonly />
+    </div>
+
+    <div class="form-group">
+        <label>Available Quantity</label>
+        <input class="form-control" value="@Model.Quantity" readonly />
+    </div>
+
+    <div class="form-group">
+        <label>Sell Quantity</label>
+        <input type="number"
+               name="sellQuantity"
+               class="form-control"
+               min="1"
+               max="@Model.Quantity"
+               required />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-danger">Confirm Sale</button>
+    <a asp-action="Inventory" class="btn btn-secondary">Cancel</a>
+</form>

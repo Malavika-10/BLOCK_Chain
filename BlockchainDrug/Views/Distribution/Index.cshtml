@@ -1,0 +1,42 @@
+﻿@model IEnumerable<BlockchainDrug.Models.DrugBatch>
+
+@{
+    ViewData["Title"] = "Distribution Dashboard";
+}
+
+<h2>Distribution Batches</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Batch Code</th>
+            <th>Drug</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BatchCode</td>
+                <td>@item.Drug.DrugName</td>
+                <td>@item.Status</td>
+                <td>
+                    @if (item.Status == BlockchainDrug.Models.BatchStatus.Produced)
+                    {
+                        <a asp-action="Dispatch"
+                           asp-route-batchId="@item.BatchId"
+                           class="btn btn-primary">
+                            Dispatch
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Not Available</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,36 @@
+﻿@model IEnumerable<BlockchainDrug.Models.DrugBatch>
+
+@{
+    ViewData["Title"] = "Manufacturing Dashboard";
+}
+
+<h2>Manufactured Drug Batches</h2>
+
+<a asp-action="Create" class="btn btn-primary">Add New Drug Batch</a>
+
+<br />
+<br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Batch Code</th>
+            <th>Drug</th>
+            <th>Manufacture Date</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var batch in Model)
+        {
+            <tr>
+                <td>@batch.BatchCode</td>
+                <td>@batch.Drug.DrugName</td>
+                <td>@batch.ManufactureDate.ToShortDateString()</td>
+                <td>@batch.ExpiryDate.ToShortDateString()</td>
+                <td>@batch.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,64 @@
+﻿@model BlockchainDrug.Models.DrugBatch
+
+@{
+    ViewData["Title"] = "Drug Verification";
+}
+
+<h2>Drug Verification</h2>
+
+<form method="get">
+    <div class="mb-3">
+        <label class="form-label">Enter Batch Code</label>
+        <input type="text"
+               name="batchCode"
+               class="form-control"
+               placeholder="Ex: PARA001"
+               required />
+    </div>
+    <button type="submit" class="btn btn-primary">
+        Verify
+    </button>
+</form>
+
+@if (Model != null)
+{
+    <hr />
+    <h4>Verification Result</h4>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Batch Code</th>
+            <td>@Model.BatchCode</td>
+        </tr>
+        <tr>
+            <th>Drug Name</th>
+            <td>@Model.Drug.DrugName</td>
+        </tr>
+        <tr>
+            <th>Manufacturer</th>
+            <td>@Model.Manufacturer.CompanyName</td>
+        </tr>
+        <tr>
+            <th>Manufacture Date</th>
+            <td>@Model.ManufactureDate.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <th>Expiry Date</th>
+            <td>@Model.ExpiryDate.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>@Model.Status</td>
+        </tr>
+    </table>
+
+    <div class="alert alert-success">
+        ✔ This drug is <strong>AUTHENTIC</strong>
+    </div>
+}
+else if (!string.IsNullOrEmpty(Context.Request.Query["batchCode"]))
+{
+    <div class="alert alert-danger mt-3">
+        ❌ Invalid or Fake Drug (Batch not found)
+    </div>
+}
